@@ -1,0 +1,12 @@
+{
+  // Cloudflare 에 올릴 때 읽는 설정. 서버 코드는 없고, 빌드한 dist 폴더의 파일만 올린다.
+  "name": "understanding-check",
+  "compatibility_date": "2026-11-01",
+  // 올리기 전에 Cloudflare 가 이 명령으로 앱을 빌드한다. 그래서 Cloudflare 화면의 Build command 는 비워 둬도 된다.
+  "build": { "command": "npm run build" },
+  "assets": {
+    "directory": "./dist",
+    // 화면 주소가 여러 개인 앱에서, 없는 주소로 들어와도 index.html 을 보내 준다(새로 고침 404 방지).
+    "not_found_handling": "single-page-application",
+  },
+}
